@@ -1,7 +1,27 @@
-# telegram-command-bridge
+<!-- Telegram Command Bridge — white-label. No personal or company identifiers in this file by design. -->
 
-Message your Telegram bot, and a headless Claude Code agent runs on **your** machine with real tools and replies
-with the result. Not a chatbot — an operator's remote control for their own computer.
+<p align="center">
+  <img src="assets/hero.svg" alt="Telegram Command Bridge" width="100%">
+</p>
+
+<h1 align="center">✈️ Telegram Command Bridge</h1>
+
+<p align="center">
+  <b>Message your Telegram bot — a headless Claude Code agent runs on your machine with real tools and replies with the result.</b><br>
+  <sub>Not a chatbot — an operator's remote control for their own computer. Long-poll daemon, file-based inbox/outbox, a supervisor that keeps it alive 24/7, and replies that carry the actual result of real work — or an honest failure.</sub>
+</p>
+
+<p align="center">
+<img src="https://img.shields.io/badge/license-MIT-2AABEE" alt="MIT">
+<img src="https://img.shields.io/badge/node-%3E%3D18-2AABEE" alt="node >= 18">
+<img src="https://img.shields.io/badge/self--hosted-%240%20API%20cost-2AABEE" alt="$0 API cost">
+</p>
+
+<p align="center">
+<code>telegram</code> · <code>command-channel</code> · <code>headless-agent</code> · <code>remote-control</code> · <code>self-hosted</code>
+</p>
+
+---
 
 ## What it is
 
@@ -28,6 +48,14 @@ honest failure. Never a canned "working on it" receipt.
 
 Then just text your bot.
 
+## See it run
+
+<p align="center">
+  <img src="assets/product.svg" alt="Telegram Command Bridge — product shot" width="100%">
+</p>
+
+---
+
 ## Files
 
 | file | role |
@@ -37,6 +65,19 @@ Then just text your bot.
 | `tg-watch.cjs` | supervisor: restarts a dead daemon + spawns the agent on new messages |
 | `tg-agent.cjs` | THE agent: runs headless `claude` on your message, replies with real work |
 | `tg-selftest.cjs` | honest health report |
+
+## Concepts
+
+| Concept | Meaning |
+|---|---|
+| **Long-poll daemon** | tg-daemon.cjs holds the Telegram connection: inbound → inbox.jsonl, outbox.jsonl → sends. No webhook, no public IP. |
+| **Supervisor** | tg-watch.cjs keeps the daemon alive and spawns the agent the moment a message lands. |
+| **Headless agent** | tg-agent.cjs runs claude -p with full tools on your machine — the reply is the result of real work. |
+| **Setup handshake** | tg-setup.cjs validates the bot token, auto-discovers your chat ID from your first message, and writes .env. |
+| **Honest failure** | If the work fails, the reply says exactly what failed — never a fake 'working on it'. |
+| **Self-test** | tg-selftest.cjs reports token, chat, daemon, and agent health without pretending. |
+
+---
 
 ## Design notes
 
