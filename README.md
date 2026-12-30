@@ -6,10 +6,29 @@
 
 <h1 align="center">✈️ Telegram Command Bridge</h1>
 
+This bridge passes a Telegram request to an assistant running on your computer and queues its answer for the same conversation. You can inspect the work history if the reply never arrives.
+
+## What happens after I text a task to my bot?
+
+Imagine asking “Group these into groceries and errands — apples, mail a letter, rice.” A successful reply should put apples and rice together and list the letter separately. If the assistant fails, the bridge can report that failure instead of silently leaving you waiting.
+
+- **Condense notes** — Ask for a three-line recap of a short, fictional project update. A compact response is easier to read on a phone.
+- **Check a stalled handoff** — Compare the last incoming message with the latest recorded assistant outcome. This helps identify whether the request reached the worker.
+
+> [!TIP]
+> Read the comments in [the self-test](tg-selftest.cjs) for checks 5 and 6. They explain which parts of a round trip need real message history. Reading the file is enough for this walkthrough.
+
+The worker can use powerful local tools. Review its permissions first. A passing connectivity check alone cannot prove a request reached the assistant and came back.
+
+<details>
+<summary><strong>Technical overview</strong></summary>
+
 <p align="center">
   <b>Message your Telegram bot — a headless Claude Code agent runs on your machine with real tools and replies with the result.</b><br>
   <sub>Not a chatbot — an operator's remote control for their own computer. Long-poll daemon, file-based inbox/outbox, a supervisor that keeps it alive 24/7, and replies that carry the actual result of real work — or an honest failure.</sub>
 </p>
+
+</details>
 
 <p align="center">
 <img src="https://img.shields.io/badge/license-MIT-2AABEE" alt="MIT">
