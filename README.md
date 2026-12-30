@@ -20,6 +20,18 @@ Imagine asking “Group these into groceries and errands — apples, mail a lett
 
 The worker can use powerful local tools. Review its permissions first. A passing connectivity check alone cannot prove a request reached the assistant and came back.
 
+## Did the entire checklist make it back to the phone?
+
+Copying a long desktop reply to a mobile chat can lose the last few lines. A “received” message also tells you very little about whether the original job finished.
+
+**Worked example** — Use fictional checklist items numbered 001 through 150, with enough text to require multiple messages. In a local rehearsal, inspect the chunks in order. The first should begin with 001 and the last should contain 150. Rejoin them and check each number occurs once. Repeat with a failed task and look for an error instead of a success notice.
+
+**What you gain** — You can distinguish a long answer split for delivery from a response cut short by the worker. Verify the last item alongside the first.
+
+**When to keep it simple** — Short questions may be easier in the usual chat app. Local formatting tests alone cannot establish delivery to a device.
+
+[Compare related tools](../../../genesis-suite/blob/codex/initial-release/TOOLS.md) · [Test against your current workflow](../../../genesis-suite/blob/codex/initial-release/WORKFLOWS.md)
+
 <details>
 <summary><strong>Technical overview</strong></summary>
 
